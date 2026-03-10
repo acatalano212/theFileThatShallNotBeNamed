@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚡ The File That Shall Not Be Named</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Text:wght@400;600;700&display=swap');
+
+    :root {
+      --gold: #d4a017;
+      --gold-light: #f5d56e;
+      --maroon: #740001;
+      --maroon-dark: #4a0000;
+      --parchment: #f5e6c8;
+      --parchment-dark: #e8d5a8;
+      --ink: #1a0a00;
+      --gryffindor-red: #ae0001;
+      --slytherin-green: #1a472a;
+      --ravenclaw-blue: #0e1a40;
+      --hufflepuff-yellow: #ecb939;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Crimson Text', Georgia, serif;
+      background: linear-gradient(135deg, #0d0d1a 0%, #1a0a2e 30%, #0d0d1a 60%, #1a0a00 100%);
+      color: var(--parchment);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Floating particles */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, var(--gold-light) 0%, transparent 100%),
+        radial-gradient(2px 2px at 80% 20%, var(--gold-light) 0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 70%, var(--gold) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 60%, var(--gold) 0%, transparent 100%),
+        radial-gradient(2px 2px at 10% 90%, var(--gold-light) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 50%, var(--gold) 0%, transparent 100%);
+      animation: twinkle 4s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.8; }
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 2rem;
+    }
+
+    header h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      text-shadow: 0 0 20px rgba(212, 160, 23, 0.5), 0 2px 4px rgba(0,0,0,0.8);
+      margin-bottom: 0.5rem;
+      letter-spacing: 2px;
+    }
+
+    header .subtitle {
+      font-size: 1.1rem;
+      color: var(--parchment-dark);
+      opacity: 0.8;
+    }
+
+    .machine-info {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .machine-info .tag {
+      background: rgba(212, 160, 23, 0.15);
+      border: 1px solid rgba(212, 160, 23, 0.3);
+      border-radius: 20px;
+      padding: 0.3rem 1rem;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+    }
+
+    /* Parchment card style */
+    .card {
+      background: linear-gradient(145deg, rgba(26, 10, 0, 0.85), rgba(45, 20, 0, 0.75));
+      border: 1px solid rgba(212, 160, 23, 0.3);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(212, 160, 23, 0.1);
+    }
+
+    .card h2 {
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--gold);
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 10px rgba(212, 160, 23, 0.3);
+      border-bottom: 1px solid rgba(212, 160, 23, 0.2);
+      padding-bottom: 0.5rem;
+    }
+
+    /* High Score Table */
+    .scores-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 4px;
+    }
+
+    .scores-table tr {
+      transition: transform 0.2s;
+    }
+
+    .scores-table tr:hover {
+      transform: translateX(4px);
+    }
+
+    .scores-table td {
+      padding: 0.75rem 1rem;
+      background: rgba(212, 160, 23, 0.05);
+    }
+
+    .scores-table tr:first-child td {
+      background: linear-gradient(90deg, rgba(212, 160, 23, 0.2), rgba(212, 160, 23, 0.05));
+    }
+
+    .scores-table .rank {
+      width: 45px;
+      text-align: center;
+      font-size: 1.3rem;
+    }
+
+    .scores-table .rank-label {
+      color: var(--gold);
+      font-weight: 700;
+      width: 180px;
+    }
+
+    .scores-table .player-name {
+      color: var(--parchment);
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    .scores-table .score {
+      text-align: right;
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+
+    .scores-table td:first-child { border-radius: 8px 0 0 8px; }
+    .scores-table td:last-child { border-radius: 0 8px 8px 0; }
+
+    /* Feature Champs Grid */
+    .champs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .champ-card {
+      background: rgba(212, 160, 23, 0.05);
+      border: 1px solid rgba(212, 160, 23, 0.15);
+      border-radius: 8px;
+      padding: 1rem;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .champ-card:hover {
+      border-color: rgba(212, 160, 23, 0.4);
+      background: rgba(212, 160, 23, 0.1);
+    }
+
+    .champ-card .feature-name {
+      font-size: 0.85rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+    }
+
+    .champ-card .champ-name {
+      font-size: 1.1rem;
+      color: var(--parchment);
+      font-weight: 600;
+    }
+
+    .champ-card .champ-score {
+      font-size: 1rem;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    /* Stats summary grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 1.2rem;
+      background: rgba(212, 160, 23, 0.05);
+      border-radius: 8px;
+      border: 1px solid rgba(212, 160, 23, 0.1);
+    }
+
+    .stat-box .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    .stat-box .stat-label {
+      font-size: 0.85rem;
+      color: var(--parchment-dark);
+      opacity: 0.7;
+      margin-top: 0.3rem;
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 4rem;
+      color: var(--parchment-dark);
+      opacity: 0.6;
+    }
+
+    .no-data h2 {
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--parchment-dark);
+      opacity: 0.4;
+      font-size: 0.85rem;
+    }
+
+    /* Lightning bolt divider */
+    .divider {
+      text-align: center;
+      font-size: 1.5rem;
+      margin: 0.5rem 0;
+      color: var(--gold);
+      opacity: 0.5;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.6rem; }
+      .container { padding: 1rem; }
+      .card { padding: 1rem; }
+      .scores-table .rank-label { width: auto; }
+      .champs-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚡ The File That Shall Not Be Named</h1>
+      {% if stats %}
+      <p class="subtitle">{{ stats.machine.game }} — Pinball Score Archive</p>
+      <div class="machine-info">
+        <span class="tag">🎰 {{ stats.machine.model }}</span>
+        <span class="tag">🔢 Serial: {{ stats.machine.dongle_id }}</span>
+        <span class="tag">📋 {{ stats.machine.build }}</span>
+        <span class="tag">📅 {{ stats.machine.report_date }}</span>
+      </div>
+      {% endif %}
+    </header>
+
+    {% if not stats %}
+    <div class="card no-data">
+      <h2>No Stats Found</h2>
+      <p>Place your JJP statistics export files in the <code>sample_data/</code> directory.</p>
+      <p style="margin-top: 1rem;">Or set the <code>JJP_DATA_DIR</code> environment variable to your data folder.</p>
+    </div>
+    {% else %}
+
+    <!-- Game Summary -->
+    <div class="card">
+      <h2>🎮 Game Summary</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-value">{{ summary.get('Games Played', '—') }}</span>
+          <span class="stat-label">Games Played</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value">{{ summary.get('Balls Played', '—') }}</span>
+          <span class="stat-label">Balls Played</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value">{{ summary.get('Average Game Time', '—') }}</span>
+          <span class="stat-label">Avg Game Time</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value">{{ summary.get('Average Ball Time', '—') }}</span>
+          <span class="stat-label">Avg Ball Time</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value">{{ summary.get('Extra Balls', summary.get('Left Flipper', '—')) }}</span>
+          <span class="stat-label">Left Flipper Hits</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value">{{ summary.get('Right Flipper', '—') }}</span>
+          <span class="stat-label">Right Flipper Hits</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- High Scores -->
+    <div class="card">
+      <h2>🏆 High Score Table</h2>
+      <table class="scores-table">
+        {% for hs in stats.high_scores %}
+        <tr>
+          <td class="rank">
+            {% if hs.rank == 'Grand Champion' %}👑
+            {% elif hs.rank == 'High Score #1' %}🥇
+            {% elif hs.rank == 'High Score #2' %}🥈
+            {% elif hs.rank == 'High Score #3' %}🥉
+            {% else %}⚡{% endif %}
+          </td>
+          <td class="rank-label">{{ hs.rank }}</td>
+          <td class="player-name">{{ hs.name }}</td>
+          <td class="score">{{ "{:,}".format(hs.score) }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <!-- Feature Champions -->
+    {% if stats.feature_champs %}
+    <div class="card">
+      <h2>🏅 Feature Champions</h2>
+      <div class="champs-grid">
+        {% for fc in stats.feature_champs %}
+        <div class="champ-card">
+          <div class="feature-name">{{ fc.feature }}</div>
+          <div class="champ-name">{{ fc.name }}</div>
+          <div class="champ-score">{{ "{:,}".format(fc.score) }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% endif %}
+
+    <footer>
+      theFileThatShallNotBeNamed — JJP Pinball Score Extractor<br>
+      "I solemnly swear that I am up to no good." 🗺️
+    </footer>
+  </div>
+</body>
+</html>
